@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102548">
+  <title>{{ page_title }} · Library Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}" aria-label="Library Management System home">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span class="brand-copy"><strong>Library</strong><small>Management System</small></span>
+    </a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="nav-list" aria-label="Main navigation">
+      <a class="nav-link {{ 'active' if active == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}"><span class="nav-icon">▦</span>Dashboard</a>
+      <a class="nav-link {{ 'active' if active == 'books' else '' }}" href="{{ url_for('books') }}"><span class="nav-icon">▤</span>Books</a>
+      <a class="nav-link {{ 'active' if active == 'members' else '' }}" href="{{ url_for('members') }}"><span class="nav-icon">♙</span>Members</a>
+      <a class="nav-link {{ 'active' if active == 'loans' else '' }}" href="{{ url_for('loans') }}"><span class="nav-icon">↗</span>Loans</a>
+      <a class="nav-link {{ 'active' if active == 'reservations' else '' }}" href="{{ url_for('reservations') }}"><span class="nav-icon">▣</span>Reservations</a>
+      <a class="nav-link {{ 'active' if active == 'fines' else '' }}" href="{{ url_for('fines') }}"><span class="nav-icon">＄</span>Fines &amp; Payments</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="{{ 'read-only-dot' if not db_error else 'read-only-dot offline-dot' }}"></span>
+      <div><strong>Read-only demo</strong><small>{{ 'Database unavailable' if db_error else 'Connected to MySQL' }}</small></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LIBRARY OPERATIONS</p>
+        <h1>Library Management System</h1>
+      </div>
+      <div class="topbar-badge"><span class="{{ 'status-dot' if not db_error else 'status-dot offline-dot' }}"></span>{{ 'Database unavailable' if db_error else 'Live data · Read only' }}</div>
+    </header>
+
+    {% if db_error %}
+    <section class="alert" role="alert">
+      <span class="alert-mark">!</span>
+      <div><strong>Database connection unavailable</strong><p>{{ db_error }}</p></div>
+    </section>
+    {% endif %}
+
+    <section class="page-content">
+      {% block content %}{% endblock %}
+    </section>
+    <footer class="page-footer"><span>Library Management System</span><span>Read-only presentation demo</span></footer>
+  </main>
+</body>
+</html>

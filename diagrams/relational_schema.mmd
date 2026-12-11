@@ -1,0 +1,35 @@
+﻿flowchart LR
+    M["Members<br/>PK member_id"]
+    B["Books<br/>PK book_id<br/>FK publisher_id, category_id"]
+    A["Authors<br/>PK author_id"]
+    C["Categories<br/>PK category_id<br/>FK parent_category_id"]
+    P["Publishers<br/>PK publisher_id"]
+    BA["BookAuthors<br/>PK/FK book_id<br/>PK/FK author_id"]
+    BC["BookCopies<br/>PK copy_id<br/>FK book_id"]
+    S["Staff<br/>PK staff_id<br/>FK role_id"]
+    RL["Roles<br/>PK role_id<br/>UQ role_name"]
+    CP["CirculationPolicies<br/>PK policy_id"]
+    L["Loans<br/>PK loan_id<br/>FK member_id, copy_id, policy_id, staff IDs"]
+    R["Reservations<br/>PK reservation_id<br/>FK member_id, book_id, allocated_copy_id"]
+    F["Fines<br/>PK fine_id<br/>FK/UQ loan_id"]
+    FP["FinePayments<br/>PK payment_id<br/>FK fine_id, staff_id"]
+
+    M -->|1 to many| L
+    BC -->|1 to many over time| L
+    CP -->|1 to many| L
+    RL -->|1 to many| S
+    S -->|records checkout or return| L
+    B -->|1 to many| BC
+    P -->|1 to many| B
+    C -->|1 to many| B
+    C -->|optional parent hierarchy| C
+    B -->|1 to many| BA
+    A -->|1 to many| BA
+    M -->|1 to many| R
+    B -->|1 to many| R
+    BC -.->|optional allocation| R
+    L -->|0 or 1 fine| F
+    F -->|1 to many installments| FP
+    S -.->|records payment| FP
+
+

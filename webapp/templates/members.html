@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">COMMUNITY</p><h2>Members</h2><p class="muted">Membership and contact details from the member directory.</p></div></div>
+<form class="toolbar" method="get" action="{{ url_for('members') }}">
+  <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search by name or email..." aria-label="Search members"><button type="submit">Search</button></label>
+  <span class="result-count">{{ members|length }} shown <span>·</span> maximum 250</span>
+</form>
+<div class="table-card"><div class="table-scroll"><table>
+  <thead><tr><th>Member</th><th>Contact</th><th>City</th><th>Joined</th><th>Expires</th><th>Status</th></tr></thead>
+  <tbody>{% for member in members %}<tr>
+    <td><strong>{{ member.first_name }} {{ member.last_name }}</strong><small class="cell-sub">{{ member.membership_no }}</small></td>
+    <td>{{ member.email or '—' }}{% if member.phone %}<small class="cell-sub">{{ member.phone }}</small>{% endif %}</td>
+    <td>{{ member.city or '—' }}</td><td>{{ member.joined_on.strftime('%b %d, %Y') if member.joined_on else '—' }}</td>
+    <td>{{ member.expires_on.strftime('%b %d, %Y') if member.expires_on else '—' }}</td>
+    <td><span class="badge status-{{ member.status }}">{{ member.status|title }}</span></td>
+  </tr>{% else %}<tr><td colspan="6" class="empty-cell">{{ 'Connect to MySQL to load members.' if db_error else 'No members match this search.' }}</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">REQUEST QUEUE</p><h2>Reservations</h2><p class="muted">Requests and optional physical-copy allocations.</p></div></div>
+<form class="toolbar" method="get" action="{{ url_for('reservations') }}">
+  <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search member or book..." aria-label="Search reservations">
+    <select name="status" aria-label="Filter reservation status"><option value="all" {{ 'selected' if selected_status == 'all' else '' }}>All statuses</option>{% for value in ['queued','ready','fulfilled','cancelled','expired'] %}<option value="{{ value }}" {{ 'selected' if selected_status == value else '' }}>{{ value|title }}</option>{% endfor %}</select><button type="submit">Filter</button></label>
+  <span class="result-count">{{ reservations|length }} shown <span>·</span> maximum 250</span>
+</form>
+<div class="table-card"><div class="table-scroll"><table>
+  <thead><tr><th>Member</th><th>Book</th><th>Copy</th><th>Placed</th><th>Expires</th><th>Status</th></tr></thead>
+  <tbody>{% for item in reservations %}<tr>
+    <td><strong>{{ item.member_name }}</strong><small class="cell-sub">{{ item.membership_no }}</small></td><td>{{ item.title }}</td><td>{{ item.barcode or 'Not allocated' }}</td>
+    <td>{{ item.placed_at.strftime('%b %d, %Y') if item.placed_at else '—' }}</td><td>{{ item.expires_at.strftime('%b %d, %Y') if item.expires_at else '—' }}</td>
+    <td><span class="badge status-{{ item.status }}">{{ item.status|title }}</span></td>
+  </tr>{% else %}<tr><td colspan="6" class="empty-cell">{{ 'Connect to MySQL to load reservations.' if db_error else 'No reservations match these filters.' }}</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

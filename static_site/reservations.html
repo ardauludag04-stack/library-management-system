@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102548">
+  <title>Reservations · Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="Library Management System home">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span class="brand-copy"><strong>Library</strong><small>Management System</small></span>
+    </a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="nav-list" aria-label="Main navigation">
+      <a class="nav-link " href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
+      <a class="nav-link " href="books.html"><span class="nav-icon">▤</span>Books</a>
+      <a class="nav-link " href="members.html"><span class="nav-icon">♙</span>Members</a>
+      <a class="nav-link " href="loans.html"><span class="nav-icon">↗</span>Loans</a>
+      <a class="nav-link active" href="reservations.html"><span class="nav-icon">▣</span>Reservations</a>
+      <a class="nav-link " href="fines.html"><span class="nav-icon">＄</span>Fines &amp; Payments</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="read-only-dot"></span>
+      <div><strong>Read-only demo</strong><small>MySQL data snapshot</small></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LIBRARY OPERATIONS</p>
+        <h1>Library Management System</h1>
+      </div>
+      <div class="topbar-badge"><span class="status-dot"></span>Database snapshot · Read only</div>
+    </header>
+
+    
+
+    <section class="page-content">
+      
+<div class="page-heading"><div><p class="eyebrow">REQUEST QUEUE</p><h2>Reservations</h2><p class="muted">Requests and optional physical-copy allocations.</p></div></div>
+<form class="toolbar" method="get" action="reservations.html">
+  <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" value="" placeholder="Search member or book..." aria-label="Search reservations">
+    <select name="status" aria-label="Filter reservation status"><option value="all" selected>All statuses</option><option value="queued" >Queued</option><option value="ready" >Ready</option><option value="fulfilled" >Fulfilled</option><option value="cancelled" >Cancelled</option><option value="expired" >Expired</option></select><button type="submit">Filter</button></label>
+  <span class="result-count">4 shown <span>·</span> maximum 250</span>
+</form>
+<div class="table-card"><div class="table-scroll"><table>
+  <thead><tr><th>Member</th><th>Book</th><th>Copy</th><th>Placed</th><th>Expires</th><th>Status</th></tr></thead>
+  <tbody><tr>
+    <td><strong>Can Öztürk</strong><small class="cell-sub">MEM-0003</small></td><td>Ottoman Chronicles</td><td>Not allocated</td>
+    <td>Nov 14, 2026</td><td>—</td>
+    <td><span class="badge status-cancelled">Cancelled</span></td>
+  </tr><tr>
+    <td><strong>Ece Yıldız</strong><small class="cell-sub">MEM-0002</small></td><td>The Secret Lighthouse</td><td>BC-0025</td>
+    <td>Nov 13, 2026</td><td>Nov 25, 2026</td>
+    <td><span class="badge status-ready">Ready</span></td>
+  </tr><tr>
+    <td><strong>Deniz Arslan</strong><small class="cell-sub">MEM-0001</small></td><td>The Silent Library</td><td>Not allocated</td>
+    <td>Nov 12, 2026</td><td>—</td>
+    <td><span class="badge status-queued">Queued</span></td>
+  </tr><tr>
+    <td><strong>Elif Şahin</strong><small class="cell-sub">MEM-0004</small></td><td>Practical SQL</td><td>BC-0007</td>
+    <td>Oct 18, 2025</td><td>Oct 25, 2025</td>
+    <td><span class="badge status-fulfilled">Fulfilled</span></td>
+  </tr></tbody>
+</table></div></div>
+
+    </section>
+    <footer class="page-footer"><span>Library Management System</span><span>Static snapshot of the Flask + MySQL app · source on GitHub</span></footer>
+  </main>
+
+<script>
+/* Static snapshot: search and status filters run in the browser. */
+document.querySelectorAll('form.toolbar').forEach(function (form) {
+  var table = document.querySelector('.table-card tbody');
+  var count = form.querySelector('.result-count');
+  if (!table) return;
+  var rows = Array.prototype.slice.call(table.rows);
+  function apply(e) {
+    if (e) e.preventDefault();
+    var q = (form.querySelector('input[name=q]') || {}).value || '';
+    var sel = form.querySelector('select[name=status]');
+    var status = sel ? sel.value : 'all';
+    q = q.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (row) {
+      var text = row.textContent.toLowerCase();
+      var words = status === 'open' ? ['open', 'overdue'] : [status];
+      var ok = (!q || text.indexOf(q) !== -1) &&
+               (status === 'all' || words.some(function (w) { return text.indexOf(w) !== -1; }));
+      row.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (count) count.firstChild.textContent = shown + ' shown ';
+  }
+  form.addEventListener('submit', apply);
+  form.querySelectorAll('input, select').forEach(function (el) {
+    el.addEventListener('input', apply);
+    el.addEventListener('change', apply);
+  });
+});
+</script>
+</body>
+</html>

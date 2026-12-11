@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102548">
+  <title>Loans · Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="Library Management System home">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span class="brand-copy"><strong>Library</strong><small>Management System</small></span>
+    </a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="nav-list" aria-label="Main navigation">
+      <a class="nav-link " href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
+      <a class="nav-link " href="books.html"><span class="nav-icon">▤</span>Books</a>
+      <a class="nav-link " href="members.html"><span class="nav-icon">♙</span>Members</a>
+      <a class="nav-link active" href="loans.html"><span class="nav-icon">↗</span>Loans</a>
+      <a class="nav-link " href="reservations.html"><span class="nav-icon">▣</span>Reservations</a>
+      <a class="nav-link " href="fines.html"><span class="nav-icon">＄</span>Fines &amp; Payments</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="read-only-dot"></span>
+      <div><strong>Read-only demo</strong><small>MySQL data snapshot</small></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LIBRARY OPERATIONS</p>
+        <h1>Library Management System</h1>
+      </div>
+      <div class="topbar-badge"><span class="status-dot"></span>Database snapshot · Read only</div>
+    </header>
+
+    
+
+    <section class="page-content">
+      
+<div class="page-heading"><div><p class="eyebrow">CIRCULATION</p><h2>Loans</h2><p class="muted">Checkout and return history for members and physical copies.</p></div></div>
+<form class="toolbar" method="get" action="loans.html">
+  <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" value="" placeholder="Search member or book..." aria-label="Search loans">
+    <select name="status" aria-label="Filter loan status"><option value="all" selected>All statuses</option><option value="open" >Open</option><option value="returned" >Returned</option><option value="lost" >Lost</option></select><button type="submit">Filter</button></label>
+  <span class="result-count">20 shown <span>·</span> maximum 250</span>
+</form>
+<div class="table-card"><div class="table-scroll"><table>
+  <thead><tr><th>Member</th><th>Book / copy</th><th>Checked out</th><th>Due date</th><th>Returned</th><th>Status</th></tr></thead>
+  <tbody><tr>
+    <td><strong>Zeynep Çelik</strong><small class="cell-sub">MEM-0006</small></td>
+    <td><strong>Moon Garden</strong><small class="cell-sub">BC-0015</small></td>
+    <td>Nov 11, 2026</td><td>Nov 25, 2026</td>
+    <td>—</td><td><span class="badge status-overdue">Overdue</span></td>
+  </tr><tr>
+    <td><strong>Bora Aydın</strong><small class="cell-sub">MEM-0005</small></td>
+    <td><strong>Database Design with MySQL</strong><small class="cell-sub">BC-0019</small></td>
+    <td>Nov 09, 2026</td><td>Nov 23, 2026</td>
+    <td>—</td><td><span class="badge status-overdue">Overdue</span></td>
+  </tr><tr>
+    <td><strong>Elif Şahin</strong><small class="cell-sub">MEM-0004</small></td>
+    <td><strong>The Silk Road</strong><small class="cell-sub">BC-0018</small></td>
+    <td>Nov 07, 2026</td><td>Nov 21, 2026</td>
+    <td>—</td><td><span class="badge status-overdue">Overdue</span></td>
+  </tr><tr>
+    <td><strong>Can Öztürk</strong><small class="cell-sub">MEM-0003</small></td>
+    <td><strong>Stars and Science</strong><small class="cell-sub">BC-0017</small></td>
+    <td>Nov 05, 2026</td><td>Nov 19, 2026</td>
+    <td>—</td><td><span class="badge status-overdue">Overdue</span></td>
+  </tr><tr>
+    <td><strong>Ece Yıldız</strong><small class="cell-sub">MEM-0002</small></td>
+    <td><strong>The Last Bookmark</strong><small class="cell-sub">BC-0016</small></td>
+    <td>Nov 03, 2026</td><td>Nov 17, 2026</td>
+    <td>—</td><td><span class="badge status-overdue">Overdue</span></td>
+  </tr><tr>
+    <td><strong>Deniz Arslan</strong><small class="cell-sub">MEM-0001</small></td>
+    <td><strong>The Blue Kite</strong><small class="cell-sub">BC-0020</small></td>
+    <td>Nov 01, 2026</td><td>Nov 15, 2026</td>
+    <td>—</td><td><span class="badge status-overdue">Overdue</span></td>
+  </tr><tr>
+    <td><strong>Duru Taş</strong><small class="cell-sub">MEM-0014</small></td>
+    <td><strong>Database Design with MySQL</strong><small class="cell-sub">BC-0019</small></td>
+    <td>Nov 01, 2025</td><td>Nov 15, 2025</td>
+    <td>Nov 15, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Kaan Eren</strong><small class="cell-sub">MEM-0013</small></td>
+    <td><strong>The Silk Road</strong><small class="cell-sub">BC-0018</small></td>
+    <td>Oct 01, 2025</td><td>Oct 15, 2025</td>
+    <td>Oct 15, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>İrem Aksoy</strong><small class="cell-sub">MEM-0012</small></td>
+    <td><strong>Stars and Science</strong><small class="cell-sub">BC-0017</small></td>
+    <td>Sep 01, 2025</td><td>Sep 15, 2025</td>
+    <td>Sep 15, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Arda Güneş</strong><small class="cell-sub">MEM-0011</small></td>
+    <td><strong>The Last Bookmark</strong><small class="cell-sub">BC-0016</small></td>
+    <td>Aug 01, 2025</td><td>Aug 15, 2025</td>
+    <td>Aug 14, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Ada Polat</strong><small class="cell-sub">MEM-0010</small></td>
+    <td><strong>Moon Garden</strong><small class="cell-sub">BC-0015</small></td>
+    <td>Jul 01, 2025</td><td>Jul 15, 2025</td>
+    <td>Jul 15, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Kerem Aslan</strong><small class="cell-sub">MEM-0009</small></td>
+    <td><strong>Data Modeling Basics</strong><small class="cell-sub">BC-0014</small></td>
+    <td>Jun 01, 2025</td><td>Jun 15, 2025</td>
+    <td>Jun 15, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Mina Kurt</strong><small class="cell-sub">MEM-0008</small></td>
+    <td><strong>World History Atlas</strong><small class="cell-sub">BC-0013</small></td>
+    <td>May 01, 2025</td><td>May 15, 2025</td>
+    <td>May 15, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Emre Koç</strong><small class="cell-sub">MEM-0007</small></td>
+    <td><strong>Anatolian Tales</strong><small class="cell-sub">BC-0012</small></td>
+    <td>Apr 01, 2025</td><td>Apr 15, 2025</td>
+    <td>Apr 14, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Zeynep Çelik</strong><small class="cell-sub">MEM-0006</small></td>
+    <td><strong>Deep Ocean</strong><small class="cell-sub">BC-0011</small></td>
+    <td>Mar 01, 2025</td><td>Mar 15, 2025</td>
+    <td>Mar 21, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Bora Aydın</strong><small class="cell-sub">MEM-0005</small></td>
+    <td><strong>The Paper Dragon</strong><small class="cell-sub">BC-0009</small></td>
+    <td>Feb 02, 2025</td><td>Feb 16, 2025</td>
+    <td>Feb 16, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Elif Şahin</strong><small class="cell-sub">MEM-0004</small></td>
+    <td><strong>Practical SQL</strong><small class="cell-sub">BC-0007</small></td>
+    <td>Feb 01, 2025</td><td>Feb 15, 2025</td>
+    <td>Feb 19, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Can Öztürk</strong><small class="cell-sub">MEM-0003</small></td>
+    <td><strong>Ottoman Chronicles</strong><small class="cell-sub">BC-0005</small></td>
+    <td>Jan 03, 2025</td><td>Jan 17, 2025</td>
+    <td>Jan 17, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Ece Yıldız</strong><small class="cell-sub">MEM-0002</small></td>
+    <td><strong>Journey to Mars</strong><small class="cell-sub">BC-0003</small></td>
+    <td>Jan 02, 2025</td><td>Jan 16, 2025</td>
+    <td>Jan 20, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr><tr>
+    <td><strong>Deniz Arslan</strong><small class="cell-sub">MEM-0001</small></td>
+    <td><strong>The Silent Library</strong><small class="cell-sub">BC-0001</small></td>
+    <td>Jan 01, 2025</td><td>Jan 15, 2025</td>
+    <td>Jan 14, 2025</td><td><span class="badge status-returned">Returned</span></td>
+  </tr></tbody>
+</table></div></div>
+
+    </section>
+    <footer class="page-footer"><span>Library Management System</span><span>Static snapshot of the Flask + MySQL app · source on GitHub</span></footer>
+  </main>
+
+<script>
+/* Static snapshot: search and status filters run in the browser. */
+document.querySelectorAll('form.toolbar').forEach(function (form) {
+  var table = document.querySelector('.table-card tbody');
+  var count = form.querySelector('.result-count');
+  if (!table) return;
+  var rows = Array.prototype.slice.call(table.rows);
+  function apply(e) {
+    if (e) e.preventDefault();
+    var q = (form.querySelector('input[name=q]') || {}).value || '';
+    var sel = form.querySelector('select[name=status]');
+    var status = sel ? sel.value : 'all';
+    q = q.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (row) {
+      var text = row.textContent.toLowerCase();
+      var words = status === 'open' ? ['open', 'overdue'] : [status];
+      var ok = (!q || text.indexOf(q) !== -1) &&
+               (status === 'all' || words.some(function (w) { return text.indexOf(w) !== -1; }));
+      row.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (count) count.firstChild.textContent = shown + ' shown ';
+  }
+  form.addEventListener('submit', apply);
+  form.querySelectorAll('input, select').forEach(function (el) {
+    el.addEventListener('input', apply);
+    el.addEventListener('change', apply);
+  });
+});
+</script>
+</body>
+</html>

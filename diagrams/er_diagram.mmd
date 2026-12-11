@@ -1,0 +1,147 @@
+﻿erDiagram
+    MEMBERS {
+        BIGINT member_id PK
+        VARCHAR membership_no UK
+        VARCHAR first_name
+        VARCHAR last_name
+        VARCHAR email UK
+        VARCHAR phone
+        VARCHAR address_line
+        VARCHAR city
+        DATE joined_on
+        DATE expires_on
+        VARCHAR status
+        DATETIME created_at
+        DATETIME updated_at
+    }
+    BOOKS {
+        BIGINT book_id PK
+        VARCHAR isbn UK
+        VARCHAR title
+        VARCHAR edition
+        SMALLINT publication_year
+        VARCHAR language_code
+        TEXT description
+        BIGINT publisher_id FK
+        BIGINT category_id FK
+        VARCHAR status
+        DATETIME created_at
+        DATETIME updated_at
+    }
+    AUTHORS {
+        BIGINT author_id PK
+        VARCHAR author_name
+        DATE birth_date
+    }
+    CATEGORIES {
+        BIGINT category_id PK
+        VARCHAR category_name
+        VARCHAR description
+        BIGINT parent_category_id FK
+    }
+    PUBLISHERS {
+        BIGINT publisher_id PK
+        VARCHAR publisher_name UK
+        VARCHAR city
+        CHAR country_code
+    }
+    BOOK_AUTHORS {
+        BIGINT book_id PK, FK
+        BIGINT author_id PK, FK
+        SMALLINT author_order
+    }
+    BOOK_COPIES {
+        BIGINT copy_id PK
+        BIGINT book_id FK
+        VARCHAR barcode UK
+        DATE acquired_on
+        VARCHAR shelf_location
+        VARCHAR lifecycle_status
+    }
+    STAFF {
+        BIGINT staff_id PK
+        VARCHAR staff_no UK
+        VARCHAR first_name
+        VARCHAR last_name
+        VARCHAR email UK
+        BIGINT role_id FK
+        VARCHAR status
+    }
+    ROLES {
+        BIGINT role_id PK
+        VARCHAR role_name UK
+        VARCHAR description
+    }
+    CIRCULATION_POLICIES {
+        BIGINT policy_id PK
+        VARCHAR policy_code
+        SMALLINT version_no
+        VARCHAR policy_name
+        SMALLINT loan_period_days
+        TINYINT max_renewals
+        SMALLINT max_reservations
+        DECIMAL daily_fine_rate
+        DATE effective_from
+        DATE effective_to
+    }
+    LOANS {
+        BIGINT loan_id PK
+        BIGINT member_id FK
+        BIGINT copy_id FK
+        BIGINT policy_id FK
+        BIGINT checked_out_by_staff_id FK
+        BIGINT returned_to_staff_id FK
+        DATETIME checked_out_at
+        DATETIME due_at
+        DATETIME returned_at
+        TINYINT renewal_count
+        VARCHAR status
+    }
+    RESERVATIONS {
+        BIGINT reservation_id PK
+        BIGINT member_id FK
+        BIGINT book_id FK
+        DATETIME placed_at
+        VARCHAR status
+        BIGINT allocated_copy_id FK
+        DATETIME expires_at
+        DATETIME fulfilled_at
+        DATETIME cancelled_at
+    }
+    FINES {
+        BIGINT fine_id PK
+        BIGINT loan_id FK, UK
+        DECIMAL assessed_amount
+        DATETIME assessed_at
+        DATETIME waived_at
+        VARCHAR waiver_reason
+    }
+    FINE_PAYMENTS {
+        BIGINT payment_id PK
+        BIGINT fine_id FK
+        BIGINT received_by_staff_id FK
+        DATETIME paid_at
+        DECIMAL amount
+        VARCHAR payment_method
+        VARCHAR reference_code
+    }
+
+    MEMBERS ||--o{ LOANS : borrows
+    BOOK_COPIES ||--o{ LOANS : is_loaned_in
+    CIRCULATION_POLICIES ||--o{ LOANS : governs
+    ROLES ||--o{ STAFF : assigns
+    STAFF ||--o{ LOANS : checks_out
+    STAFF o|--o{ LOANS : records_return
+    BOOKS ||--o{ BOOK_COPIES : has_copies
+    PUBLISHERS o|--o{ BOOKS : publishes
+    CATEGORIES o|--o{ BOOKS : classifies
+    BOOKS ||--o{ BOOK_AUTHORS : has_author_link
+    AUTHORS ||--o{ BOOK_AUTHORS : has_book_link
+    CATEGORIES o|--o{ CATEGORIES : parent_of
+    MEMBERS ||--o{ RESERVATIONS : places
+    BOOKS ||--o{ RESERVATIONS : is_requested
+    BOOK_COPIES o|--o{ RESERVATIONS : allocated_to
+    LOANS ||--o| FINES : may_generate
+    FINES ||--o{ FINE_PAYMENTS : receives
+    STAFF o|--o{ FINE_PAYMENTS : records
+

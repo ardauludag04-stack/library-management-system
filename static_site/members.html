@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102548">
+  <title>Members · Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="Library Management System home">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span class="brand-copy"><strong>Library</strong><small>Management System</small></span>
+    </a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="nav-list" aria-label="Main navigation">
+      <a class="nav-link " href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
+      <a class="nav-link " href="books.html"><span class="nav-icon">▤</span>Books</a>
+      <a class="nav-link active" href="members.html"><span class="nav-icon">♙</span>Members</a>
+      <a class="nav-link " href="loans.html"><span class="nav-icon">↗</span>Loans</a>
+      <a class="nav-link " href="reservations.html"><span class="nav-icon">▣</span>Reservations</a>
+      <a class="nav-link " href="fines.html"><span class="nav-icon">＄</span>Fines &amp; Payments</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="read-only-dot"></span>
+      <div><strong>Read-only demo</strong><small>MySQL data snapshot</small></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LIBRARY OPERATIONS</p>
+        <h1>Library Management System</h1>
+      </div>
+      <div class="topbar-badge"><span class="status-dot"></span>Database snapshot · Read only</div>
+    </header>
+
+    
+
+    <section class="page-content">
+      
+<div class="page-heading"><div><p class="eyebrow">COMMUNITY</p><h2>Members</h2><p class="muted">Membership and contact details from the member directory.</p></div></div>
+<form class="toolbar" method="get" action="members.html">
+  <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" value="" placeholder="Search by name or email..." aria-label="Search members"><button type="submit">Search</button></label>
+  <span class="result-count">15 shown <span>·</span> maximum 250</span>
+</form>
+<div class="table-card"><div class="table-scroll"><table>
+  <thead><tr><th>Member</th><th>Contact</th><th>City</th><th>Joined</th><th>Expires</th><th>Status</th></tr></thead>
+  <tbody><tr>
+    <td><strong>İrem Aksoy</strong><small class="cell-sub">MEM-0012</small></td>
+    <td>irem.aksoy@example.test<small class="cell-sub">+90-532-000-0012</small></td>
+    <td>İstanbul</td><td>Nov 05, 2024</td>
+    <td>Nov 05, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Deniz Arslan</strong><small class="cell-sub">MEM-0001</small></td>
+    <td>deniz.arslan@example.test<small class="cell-sub">+90-532-000-0001</small></td>
+    <td>İstanbul</td><td>Jan 10, 2024</td>
+    <td>Jan 10, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Kerem Aslan</strong><small class="cell-sub">MEM-0009</small></td>
+    <td>kerem.aslan@example.test<small class="cell-sub">+90-532-000-0009</small></td>
+    <td>Ankara</td><td>Sep 28, 2024</td>
+    <td>Sep 28, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Bora Aydın</strong><small class="cell-sub">MEM-0005</small></td>
+    <td>bora.aydin@example.test<small class="cell-sub">+90-532-000-0005</small></td>
+    <td>Antalya</td><td>May 20, 2024</td>
+    <td>May 20, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Eren Bulut</strong><small class="cell-sub">MEM-0015</small></td>
+    <td>eren.bulut@example.test<small class="cell-sub">+90-532-000-0015</small></td>
+    <td>Ankara</td><td>Nov 14, 2024</td>
+    <td>Nov 14, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Zeynep Çelik</strong><small class="cell-sub">MEM-0006</small></td>
+    <td>zeynep.celik@example.test<small class="cell-sub">+90-532-000-0006</small></td>
+    <td>Eskişehir</td><td>Jun 22, 2024</td>
+    <td>Jun 22, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Kaan Eren</strong><small class="cell-sub">MEM-0013</small></td>
+    <td>kaan.eren@example.test<small class="cell-sub">+90-532-000-0013</small></td>
+    <td>Eskişehir</td><td>Nov 08, 2024</td>
+    <td>Nov 08, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Arda Güneş</strong><small class="cell-sub">MEM-0011</small></td>
+    <td>arda.gunes@example.test<small class="cell-sub">+90-532-000-0011</small></td>
+    <td>Antalya</td><td>Nov 02, 2024</td>
+    <td>Nov 02, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Emre Koç</strong><small class="cell-sub">MEM-0007</small></td>
+    <td>emre.koc@example.test<small class="cell-sub">+90-532-000-0007</small></td>
+    <td>İstanbul</td><td>Jul 24, 2024</td>
+    <td>Jul 24, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Mina Kurt</strong><small class="cell-sub">MEM-0008</small></td>
+    <td>mina.kurt@example.test<small class="cell-sub">+90-532-000-0008</small></td>
+    <td>İzmir</td><td>Aug 26, 2024</td>
+    <td>Aug 26, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Can Öztürk</strong><small class="cell-sub">MEM-0003</small></td>
+    <td>can.ozturk@example.test<small class="cell-sub">+90-532-000-0003</small></td>
+    <td>İzmir</td><td>Mar 15, 2024</td>
+    <td>Mar 15, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Ada Polat</strong><small class="cell-sub">MEM-0010</small></td>
+    <td>ada.polat@example.test<small class="cell-sub">+90-532-000-0010</small></td>
+    <td>Bursa</td><td>Oct 30, 2024</td>
+    <td>Oct 30, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Elif Şahin</strong><small class="cell-sub">MEM-0004</small></td>
+    <td>elif.sahin@example.test<small class="cell-sub">+90-532-000-0004</small></td>
+    <td>Bursa</td><td>Apr 18, 2024</td>
+    <td>Apr 18, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Duru Taş</strong><small class="cell-sub">MEM-0014</small></td>
+    <td>duru.tas@example.test<small class="cell-sub">+90-532-000-0014</small></td>
+    <td>İzmir</td><td>Nov 11, 2024</td>
+    <td>Nov 11, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr><tr>
+    <td><strong>Ece Yıldız</strong><small class="cell-sub">MEM-0002</small></td>
+    <td>ece.yildiz@example.test<small class="cell-sub">+90-532-000-0002</small></td>
+    <td>Ankara</td><td>Feb 12, 2024</td>
+    <td>Feb 12, 2027</td>
+    <td><span class="badge status-active">Active</span></td>
+  </tr></tbody>
+</table></div></div>
+
+    </section>
+    <footer class="page-footer"><span>Library Management System</span><span>Static snapshot of the Flask + MySQL app · source on GitHub</span></footer>
+  </main>
+
+<script>
+/* Static snapshot: search and status filters run in the browser. */
+document.querySelectorAll('form.toolbar').forEach(function (form) {
+  var table = document.querySelector('.table-card tbody');
+  var count = form.querySelector('.result-count');
+  if (!table) return;
+  var rows = Array.prototype.slice.call(table.rows);
+  function apply(e) {
+    if (e) e.preventDefault();
+    var q = (form.querySelector('input[name=q]') || {}).value || '';
+    var sel = form.querySelector('select[name=status]');
+    var status = sel ? sel.value : 'all';
+    q = q.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (row) {
+      var text = row.textContent.toLowerCase();
+      var words = status === 'open' ? ['open', 'overdue'] : [status];
+      var ok = (!q || text.indexOf(q) !== -1) &&
+               (status === 'all' || words.some(function (w) { return text.indexOf(w) !== -1; }));
+      row.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (count) count.firstChild.textContent = shown + ' shown ';
+  }
+  form.addEventListener('submit', apply);
+  form.querySelectorAll('input, select').forEach(function (el) {
+    el.addEventListener('input', apply);
+    el.addEventListener('change', apply);
+  });
+});
+</script>
+</body>
+</html>

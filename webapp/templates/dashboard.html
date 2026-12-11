@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">OVERVIEW</p><h2>Dashboard</h2><p class="muted">A snapshot of the current library records.</p></div>
+  <a class="button button-light" href="{{ url_for('dashboard') }}">Refresh data <span aria-hidden="true">↻</span></a>
+</div>
+
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-blue">▤</span><span class="stat-caption">CATALOG</span></div><p class="stat-value">{{ data.counts.get('books', '—') }}</p><p class="stat-label">Total books</p></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-violet">♙</span><span class="stat-caption">COMMUNITY</span></div><p class="stat-value">{{ data.counts.get('members', '—') }}</p><p class="stat-label">Total members</p></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-teal">↗</span><span class="stat-caption">CIRCULATION</span></div><p class="stat-value">{{ data.counts.get('loans', '—') }}</p><p class="stat-label">Total loans</p></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-amber">◷</span><span class="stat-caption">CURRENT</span></div><p class="stat-value">{{ data.counts.get('open_loans', '—') }}</p><p class="stat-label">Open loans</p></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-blue">▣</span><span class="stat-caption">QUEUE</span></div><p class="stat-value">{{ data.counts.get('active_reservations', '—') }}</p><p class="stat-label">Active reservations</p></article>
+  <article class="stat-card stat-card-wide"><div class="stat-top"><span class="stat-icon icon-rose">＄</span><span class="stat-caption">BALANCE DUE</span></div>
+    {% if data.fine_totals %}<div class="money-list">{% for total in data.fine_totals %}<p class="money-value"><span>{{ total.currency_code }}</span> {{ "{:,.2f}".format(total.outstanding_amount) }}</p>{% endfor %}</div>{% else %}<p class="stat-value">{{ '—' if db_error else '0.00' }}</p>{% endif %}
+    <p class="stat-label">Unpaid fine balance by policy currency</p>
+  </article>
+</div>
+
+<div class="section-heading"><div><h3>Recent circulation</h3><p class="muted">Latest loan records in the database.</p></div><a class="text-link" href="{{ url_for('loans') }}">View all loans <span aria-hidden="true">→</span></a></div>
+<div class="table-card">
+  <div class="table-scroll"><table>
+    <thead><tr><th>Member</th><th>Book</th><th>Status</th><th>Due date</th></tr></thead>
+    <tbody>
+    {% for loan in data.recent_loans %}<tr>
+      <td><strong>{{ loan.member_name }}</strong><small class="cell-sub">{{ loan.membership_no }}</small></td>
+      <td>{{ loan.title }}</td><td><span class="badge status-{{ loan.display_status }}">{{ loan.display_status|replace('_', ' ')|title }}</span></td>
+      <td>{{ loan.due_at.strftime('%b %d, %Y') if loan.due_at else '—' }}</td>
+    </tr>{% else %}<tr><td colspan="4" class="empty-cell">{{ 'Connect to MySQL to load recent records.' if db_error else 'No loan records found.' }}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

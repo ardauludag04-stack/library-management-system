@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CIRCULATION</p><h2>Loans</h2><p class="muted">Checkout and return history for members and physical copies.</p></div></div>
+<form class="toolbar" method="get" action="{{ url_for('loans') }}">
+  <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search member or book..." aria-label="Search loans">
+    <select name="status" aria-label="Filter loan status"><option value="all" {{ 'selected' if selected_status == 'all' else '' }}>All statuses</option><option value="open" {{ 'selected' if selected_status == 'open' else '' }}>Open</option><option value="returned" {{ 'selected' if selected_status == 'returned' else '' }}>Returned</option><option value="lost" {{ 'selected' if selected_status == 'lost' else '' }}>Lost</option></select><button type="submit">Filter</button></label>
+  <span class="result-count">{{ loans|length }} shown <span>·</span> maximum 250</span>
+</form>
+<div class="table-card"><div class="table-scroll"><table>
+  <thead><tr><th>Member</th><th>Book / copy</th><th>Checked out</th><th>Due date</th><th>Returned</th><th>Status</th></tr></thead>
+  <tbody>{% for loan in loans %}<tr>
+    <td><strong>{{ loan.member_name }}</strong><small class="cell-sub">{{ loan.membership_no }}</small></td>
+    <td><strong>{{ loan.title }}</strong><small class="cell-sub">{{ loan.barcode }}</small></td>
+    <td>{{ loan.checked_out_at.strftime('%b %d, %Y') if loan.checked_out_at else '—' }}</td><td>{{ loan.due_at.strftime('%b %d, %Y') if loan.due_at else '—' }}</td>
+    <td>{{ loan.returned_at.strftime('%b %d, %Y') if loan.returned_at else '—' }}</td><td><span class="badge status-{{ loan.display_status }}">{{ loan.display_status|replace('_', ' ')|title }}</span></td>
+  </tr>{% else %}<tr><td colspan="6" class="empty-cell">{{ 'Connect to MySQL to load loans.' if db_error else 'No loans match these filters.' }}</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

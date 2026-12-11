@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102548">
+  <title>Fines &amp; Payments · Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="Library Management System home">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span class="brand-copy"><strong>Library</strong><small>Management System</small></span>
+    </a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="nav-list" aria-label="Main navigation">
+      <a class="nav-link " href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
+      <a class="nav-link " href="books.html"><span class="nav-icon">▤</span>Books</a>
+      <a class="nav-link " href="members.html"><span class="nav-icon">♙</span>Members</a>
+      <a class="nav-link " href="loans.html"><span class="nav-icon">↗</span>Loans</a>
+      <a class="nav-link " href="reservations.html"><span class="nav-icon">▣</span>Reservations</a>
+      <a class="nav-link active" href="fines.html"><span class="nav-icon">＄</span>Fines &amp; Payments</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="read-only-dot"></span>
+      <div><strong>Read-only demo</strong><small>MySQL data snapshot</small></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LIBRARY OPERATIONS</p>
+        <h1>Library Management System</h1>
+      </div>
+      <div class="topbar-badge"><span class="status-dot"></span>Database snapshot · Read only</div>
+    </header>
+
+    
+
+    <section class="page-content">
+      
+<div class="page-heading"><div><p class="eyebrow">ACCOUNTING</p><h2>Fines &amp; Payments</h2><p class="muted">Assessed fines, payments and outstanding balances.</p></div></div>
+<form class="toolbar" method="get" action="fines.html">
+  <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" value="" placeholder="Search member or book..." aria-label="Search fines and payments"><button type="submit">Search</button></label>
+  <span class="result-count">Showing up to 250 records per table</span>
+</form>
+<div class="section-heading"><div><h3>Fine balances</h3><p class="muted">Payment totals are grouped by fine; waived fines have no remaining balance.</p></div></div>
+<div class="table-card"><div class="table-scroll"><table>
+  <thead><tr><th>Member / book</th><th>Assessed</th><th>Paid</th><th>Outstanding</th><th>Assessed date</th><th>State</th></tr></thead>
+  <tbody><tr>
+    <td><strong>Zeynep Çelik</strong><small class="cell-sub">MEM-0006 · Deep Ocean</small></td>
+    <td>TRY 6.00</td><td>TRY 0.00</td>
+    <td><strong>TRY 6.00</strong></td>
+    <td>Mar 21, 2025</td><td><span class="badge status-open">Due</span></td>
+  </tr><tr>
+    <td><strong>Elif Şahin</strong><small class="cell-sub">MEM-0004 · Practical SQL</small></td>
+    <td>TRY 4.00</td><td>TRY 4.00</td>
+    <td><strong>TRY 0.00</strong></td>
+    <td>Feb 19, 2025</td><td><span class="badge status-ready">Paid</span></td>
+  </tr><tr>
+    <td><strong>Ece Yıldız</strong><small class="cell-sub">MEM-0002 · Journey to Mars</small></td>
+    <td>TRY 4.00</td><td>TRY 2.00</td>
+    <td><strong>TRY 2.00</strong></td>
+    <td>Jan 20, 2025</td><td><span class="badge status-open">Due</span></td>
+  </tr></tbody>
+</table></div></div>
+
+<div class="section-heading section-heading-spaced"><div><h3>Payment history</h3><p class="muted">Installments recorded in the fine payments table.</p></div></div>
+<div class="table-card"><div class="table-scroll"><table>
+  <thead><tr><th>Member</th><th>Fine</th><th>Payment date</th><th>Amount</th><th>Method</th><th>Received by</th></tr></thead>
+  <tbody><tr>
+    <td>Elif Şahin</td><td>#2</td><td>Feb 19, 2025</td>
+    <td><strong>TRY 4.00</strong></td><td>card</td>
+    <td>Selin Kaya</td>
+  </tr><tr>
+    <td>Ece Yıldız</td><td>#1</td><td>Jan 20, 2025</td>
+    <td><strong>TRY 2.00</strong></td><td>cash</td>
+    <td>Mert Yılmaz</td>
+  </tr></tbody>
+</table></div></div>
+
+    </section>
+    <footer class="page-footer"><span>Library Management System</span><span>Static snapshot of the Flask + MySQL app · source on GitHub</span></footer>
+  </main>
+
+<script>
+/* Static snapshot: search and status filters run in the browser. */
+document.querySelectorAll('form.toolbar').forEach(function (form) {
+  var table = document.querySelector('.table-card tbody');
+  var count = form.querySelector('.result-count');
+  if (!table) return;
+  var rows = Array.prototype.slice.call(table.rows);
+  function apply(e) {
+    if (e) e.preventDefault();
+    var q = (form.querySelector('input[name=q]') || {}).value || '';
+    var sel = form.querySelector('select[name=status]');
+    var status = sel ? sel.value : 'all';
+    q = q.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (row) {
+      var text = row.textContent.toLowerCase();
+      var words = status === 'open' ? ['open', 'overdue'] : [status];
+      var ok = (!q || text.indexOf(q) !== -1) &&
+               (status === 'all' || words.some(function (w) { return text.indexOf(w) !== -1; }));
+      row.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (count) count.firstChild.textContent = shown + ' shown ';
+  }
+  form.addEventListener('submit', apply);
+  form.querySelectorAll('input, select').forEach(function (el) {
+    el.addEventListener('input', apply);
+    el.addEventListener('change', apply);
+  });
+});
+</script>
+</body>
+</html>

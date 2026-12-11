@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">COLLECTION</p><h2>Books</h2><p class="muted">Titles, authors, publishers and physical copy counts.</p></div></div>
+<form class="toolbar" method="get" action="{{ url_for('books') }}">
+  <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search book titles..." aria-label="Search book titles"><button type="submit">Search</button></label>
+  <span class="result-count">{{ books|length }} shown <span>·</span> maximum 250</span>
+</form>
+<div class="table-card"><div class="table-scroll"><table>
+  <thead><tr><th>Title</th><th>Author(s)</th><th>Category</th><th>Publisher</th><th>Copies</th><th>Status</th></tr></thead>
+  <tbody>{% for book in books %}<tr>
+    <td><strong>{{ book.title }}</strong><small class="cell-sub">{{ book.isbn or 'ISBN not recorded' }}{% if book.publication_year %} · {{ book.publication_year }}{% endif %}</small></td>
+    <td>{{ book.authors or '—' }}</td><td>{{ book.category_name or '—' }}</td><td>{{ book.publisher_name or '—' }}</td>
+    <td><strong>{{ book.in_service_copies }}</strong><small class="cell-sub">of {{ book.copy_count }} total</small></td>
+    <td><span class="badge status-{{ book.status }}">{{ book.status|title }}</span></td>
+  </tr>{% else %}<tr><td colspan="6" class="empty-cell">{{ 'Connect to MySQL to load books.' if db_error else 'No books match this search.' }}</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

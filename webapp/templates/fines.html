@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ACCOUNTING</p><h2>Fines &amp; Payments</h2><p class="muted">Assessed fines, payments and outstanding balances.</p></div></div>
+<form class="toolbar" method="get" action="{{ url_for('fines') }}">
+  <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search member or book..." aria-label="Search fines and payments"><button type="submit">Search</button></label>
+  <span class="result-count">Showing up to 250 records per table</span>
+</form>
+<div class="section-heading"><div><h3>Fine balances</h3><p class="muted">Payment totals are grouped by fine; waived fines have no remaining balance.</p></div></div>
+<div class="table-card"><div class="table-scroll"><table>
+  <thead><tr><th>Member / book</th><th>Assessed</th><th>Paid</th><th>Outstanding</th><th>Assessed date</th><th>State</th></tr></thead>
+  <tbody>{% for fine in fines %}<tr>
+    <td><strong>{{ fine.member_name }}</strong><small class="cell-sub">{{ fine.membership_no }} · {{ fine.title }}</small></td>
+    <td>{{ fine.currency_code }} {{ "{:,.2f}".format(fine.assessed_amount) }}</td><td>{{ fine.currency_code }} {{ "{:,.2f}".format(fine.total_paid) }}</td>
+    <td><strong>{{ fine.currency_code }} {{ "{:,.2f}".format(fine.outstanding_amount) }}</strong></td>
+    <td>{{ fine.assessed_at.strftime('%b %d, %Y') if fine.assessed_at else '—' }}</td><td>{% if fine.waived_at %}<span class="badge status-fulfilled">Waived</span>{% elif fine.outstanding_amount == 0 %}<span class="badge status-ready">Paid</span>{% else %}<span class="badge status-open">Due</span>{% endif %}</td>
+  </tr>{% else %}<tr><td colspan="6" class="empty-cell">{{ 'Connect to MySQL to load fines.' if db_error else 'No fines match this search.' }}</td></tr>{% endfor %}</tbody>
+</table></div></div>
+
+<div class="section-heading section-heading-spaced"><div><h3>Payment history</h3><p class="muted">Installments recorded in the fine payments table.</p></div></div>
+<div class="table-card"><div class="table-scroll"><table>
+  <thead><tr><th>Member</th><th>Fine</th><th>Payment date</th><th>Amount</th><th>Method</th><th>Received by</th></tr></thead>
+  <tbody>{% for payment in payments %}<tr>
+    <td>{{ payment.member_name }}</td><td>#{{ payment.fine_id }}</td><td>{{ payment.paid_at.strftime('%b %d, %Y') if payment.paid_at else '—' }}</td>
+    <td><strong>{{ payment.currency_code }} {{ "{:,.2f}".format(payment.amount) }}</strong></td><td>{{ payment.payment_method or '—' }}</td>
+    <td>{% if payment.staff_first_name %}{{ payment.staff_first_name }} {{ payment.staff_last_name }}{% else %}—{% endif %}</td>
+  </tr>{% else %}<tr><td colspan="6" class="empty-cell">{{ 'Connect to MySQL to load payments.' if db_error else 'No payment records found.' }}</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

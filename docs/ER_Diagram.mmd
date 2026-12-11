@@ -1,0 +1,183 @@
+%% Library Management System — physical ER diagram derived from database/02_create_tables.sql.
+%% Type notation: BIGINT_UNSIGNED = BIGINT UNSIGNED; SMALLINT_UNSIGNED = SMALLINT UNSIGNED;
+%% TINYINT_UNSIGNED = TINYINT UNSIGNED; DECIMAL_8_2 = DECIMAL(8,2); DECIMAL_10_2 = DECIMAL(10,2).
+%% Attributes marked "NULL" are nullable. All unmarked attributes are NOT NULL.
+%% Mermaid key labels: PK = primary key, FK = foreign key, UK = unique key.
+%% Composite unique keys are detailed in the notes below the diagram.
+
+erDiagram
+
+    %% Catalog
+    Categories {
+        BIGINT_UNSIGNED category_id PK
+        VARCHAR(100) category_name
+        VARCHAR(500) description "NULL"
+        BIGINT_UNSIGNED parent_category_id FK "NULL"
+    }
+
+    Publishers {
+        BIGINT_UNSIGNED publisher_id PK
+        VARCHAR(200) publisher_name UK
+        VARCHAR(100) city "NULL"
+        CHAR(2) country_code "NULL"
+    }
+
+    Authors {
+        BIGINT_UNSIGNED author_id PK
+        VARCHAR(200) author_name
+        DATE birth_date "NULL"
+    }
+
+    Books {
+        BIGINT_UNSIGNED book_id PK
+        VARCHAR(17) isbn UK "NULL"
+        VARCHAR(255) title
+        VARCHAR(50) edition "NULL"
+        SMALLINT_UNSIGNED publication_year "NULL"
+        VARCHAR(10) language_code "NULL"
+        TEXT description "NULL"
+        BIGINT_UNSIGNED publisher_id FK "NULL"
+        BIGINT_UNSIGNED category_id FK "NULL"
+        VARCHAR(20) status
+        DATETIME created_at
+        DATETIME updated_at
+    }
+
+    BookAuthors {
+        BIGINT_UNSIGNED book_id PK, FK
+        BIGINT_UNSIGNED author_id PK, FK
+        SMALLINT_UNSIGNED author_order "UQ with book_id"
+    }
+
+    %% Circulation
+    Members {
+        BIGINT_UNSIGNED member_id PK
+        VARCHAR(20) membership_no UK
+        VARCHAR(80) first_name
+        VARCHAR(80) last_name
+        VARCHAR(254) email UK "NULL"
+        VARCHAR(30) phone "NULL"
+        VARCHAR(200) address_line "NULL"
+        VARCHAR(100) city "NULL"
+        DATE joined_on
+        DATE expires_on "NULL"
+        VARCHAR(20) status
+        DATETIME created_at
+        DATETIME updated_at
+    }
+
+    BookCopies {
+        BIGINT_UNSIGNED copy_id PK "also in UQ(copy_id, book_id)"
+        BIGINT_UNSIGNED book_id FK
+        VARCHAR(50) barcode UK
+        DATE acquired_on "NULL"
+        VARCHAR(100) shelf_location "NULL"
+        VARCHAR(20) lifecycle_status
+    }
+
+    CirculationPolicies {
+        BIGINT_UNSIGNED policy_id PK
+        VARCHAR(30) policy_code "UQ with version_no"
+        SMALLINT_UNSIGNED version_no "UQ with policy_code"
+        VARCHAR(100) policy_name
+        SMALLINT_UNSIGNED loan_period_days
+        TINYINT_UNSIGNED max_renewals
+        SMALLINT_UNSIGNED max_reservations
+        DECIMAL_8_2 daily_fine_rate
+        CHAR(3) currency_code
+        DATE effective_from
+        DATE effective_to "NULL"
+    }
+
+    Loans {
+        BIGINT_UNSIGNED loan_id PK
+        BIGINT_UNSIGNED member_id FK
+        BIGINT_UNSIGNED copy_id FK
+        BIGINT_UNSIGNED policy_id FK
+        BIGINT_UNSIGNED checked_out_by_staff_id FK
+        BIGINT_UNSIGNED returned_to_staff_id FK "NULL"
+        DATETIME checked_out_at
+        DATETIME due_at
+        DATETIME returned_at "NULL"
+        TINYINT_UNSIGNED renewal_count
+        VARCHAR(20) status
+        BIGINT_UNSIGNED open_copy_id UK "NULL; generated stored unless status is open"
+    }
+
+    Reservations {
+        BIGINT_UNSIGNED reservation_id PK
+        BIGINT_UNSIGNED member_id FK
+        BIGINT_UNSIGNED book_id FK "also part of composite allocation FK"
+        DATETIME placed_at
+        VARCHAR(20) status
+        BIGINT_UNSIGNED allocated_copy_id FK "NULL; composite FK with book_id"
+        DATETIME expires_at "NULL"
+        DATETIME fulfilled_at "NULL"
+        DATETIME cancelled_at "NULL"
+    }
+
+    %% People and Access
+    Roles {
+        BIGINT_UNSIGNED role_id PK
+        VARCHAR(50) role_name UK
+        VARCHAR(250) description "NULL"
+    }
+
+    Staff {
+        BIGINT_UNSIGNED staff_id PK
+        VARCHAR(20) staff_no UK
+        VARCHAR(80) first_name
+        VARCHAR(80) last_name
+        VARCHAR(254) email UK "NULL"
+        BIGINT_UNSIGNED role_id FK
+        VARCHAR(20) status
+    }
+
+    %% Fines and Payments
+    Fines {
+        BIGINT_UNSIGNED fine_id PK
+        BIGINT_UNSIGNED loan_id FK, UK
+        DECIMAL_10_2 assessed_amount
+        DATETIME assessed_at
+        DATETIME waived_at "NULL"
+        VARCHAR(500) waiver_reason "NULL"
+    }
+
+    FinePayments {
+        BIGINT_UNSIGNED payment_id PK
+        BIGINT_UNSIGNED fine_id FK
+        BIGINT_UNSIGNED received_by_staff_id FK "NULL"
+        DATETIME paid_at
+        DECIMAL_10_2 amount
+        VARCHAR(30) payment_method "NULL"
+        VARCHAR(100) reference_code "NULL"
+    }
+
+    Roles ||--o{ Staff : assigns
+    Members ||--o{ Loans : borrows
+    BookCopies ||--o{ Loans : has_loan_history
+    CirculationPolicies ||--o{ Loans : governs
+    Staff ||--o{ Loans : checks_out
+    Staff o|--o{ Loans : records_return
+    Publishers o|--o{ Books : publishes
+    Categories o|--o{ Books : classifies
+    Categories o|--o{ Categories : parent_of
+    Books ||--o{ BookCopies : has_copies
+    Books ||--o{ BookAuthors : has_author_links
+    Authors ||--o{ BookAuthors : has_book_links
+    Members ||--o{ Reservations : places
+    Books ||--o{ Reservations : is_requested
+    BookCopies o|--o{ Reservations : allocated_to
+    Loans ||--o| Fines : may_generate
+    Fines ||--o{ FinePayments : receives
+    Staff o|--o{ FinePayments : records
+
+%% Relationship and key notes:
+%% - Books and Authors are many-to-many through BookAuthors; no direct FK exists between them.
+%% - BookAuthors has PK(book_id, author_id) and UNIQUE(book_id, author_order).
+%% - CirculationPolicies has UNIQUE(policy_code, version_no).
+%% - BookCopies has UNIQUE(copy_id, book_id), referenced by the reservation allocation FK.
+%% - Reservations has FK(allocated_copy_id, book_id) -> BookCopies(copy_id, book_id),
+%%   in addition to its separate FK(book_id) -> Books(book_id).
+%% - Loans.open_copy_id is generated and unique, allowing at most one open loan per copy.
+%% - Fines.loan_id is unique and NOT NULL, so a loan can have zero or one fine.
